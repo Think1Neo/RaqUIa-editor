@@ -1,0 +1,8 @@
+# Dependencias (se instalan con npm install)
+node_modules/
+
+# Instaladores y ejecutables generados (npm run dist)
+dist/
+
+# Perfiles temporales de Electron/Chromium
+ud4-*/

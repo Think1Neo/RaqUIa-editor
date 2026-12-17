@@ -1,0 +1,52 @@
+/* raqUIa – "Catalog '88 Dark".
+   The body gets both classes: theme-catalog (layout & type) + theme-catalog-dark (this palette).
+   Same catalog, printed on night paper: warm charcoal, cream ink, a dimmer olive photo, orange kept. */
+
+.theme-catalog.theme-catalog-dark {
+  --c-paper: #1c1b17;
+  --c-paper-2: #23221d;
+  --c-ink: #ece6d3;
+  --c-ink-soft: #c9c2ab;
+  --c-muted: #8f8872;
+  --c-rule: #ece6d3;
+  --c-hair: #3a372d;
+  --c-olive: #6f6a1f;
+  --c-olive-hi: #8c8628;
+  --c-olive-lo: #2e2c0b;
+  --c-orange: #f2782b;
+  --c-orange-lo: #d95f14;
+
+  --c-hover: rgba(140, 134, 40, .35);
+  --c-row-hover: rgba(140, 134, 40, .22);
+  --c-press: rgba(236, 230, 211, .12);
+  --c-disabled: #5b574a;
+  --c-scroll: #3e3b31;
+  --c-card: rgba(255, 255, 255, .03);
+  --c-drop-bg: rgba(28, 27, 23, .8);
+  --c-backdrop: rgba(0, 0, 0, .5);
+  --c-page-shadow: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 44px rgba(0, 0, 0, .6);
+  --c-dialog-shadow: 0 24px 70px rgba(0, 0, 0, .65);
+  /* icons are drawn in black: flip them to cream, keep their colors' hue */
+  --c-icon-filter: invert(1) hue-rotate(180deg) sepia(.3) saturate(.8) brightness(.95);
+  /* on a pressed (cream) button the icon goes back to dark */
+  --c-icon-on-filter: sepia(.35) saturate(.85);
+  --c-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23ece6d3'/%3E%3C/svg%3E");
+  /* lighter specks so the night paper still has grain */
+  --c-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .75 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  color-scheme: dark;
+}
+
+/* the orange buttons keep a dark label for contrast */
+.theme-catalog.theme-catalog-dark button.default { color: #1c1b17; }
+.theme-catalog.theme-catalog-dark button.default svg { filter: sepia(.35) saturate(.85); }
+
+/* greyed-out icons (e.g. Undo with nothing to undo) stay faintly visible on night paper */
+.theme-catalog.theme-catalog-dark button:disabled svg { filter: invert(1) grayscale(1) opacity(.3); }
+
+/* the "photo" backdrop behind the page: a soft black glow instead of olive */
+.theme-catalog.theme-catalog-dark #workspace {
+  background:
+    var(--c-grain),
+    radial-gradient(ellipse 70% 65% at 42% 42%, #2b2a26, #141311 55%, #060606);
+}

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RaqUIa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='3' fill='%23141414'/%3E%3Cpath d='M3 13l4-9 2 5 2-3 2 7z' fill='%23f26a1b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme-2000s.css">
+<link rel="stylesheet" href="css/theme-pixel.css">
+<link rel="stylesheet" href="css/theme-minimal.css">
+<link rel="stylesheet" href="css/theme-minimal-dark.css">
+<link rel="stylesheet" href="css/theme-catalog.css">
+<link rel="stylesheet" href="css/theme-catalog-dark.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-minimal">
+
+<div class="frame app">
+
+  <!-- ===== Title bar ===== -->
+  <header class="titlebar">
+    <img class="app-logo logo-on-light" src="assets/logo/logoB.svg" alt="RaqUIa">
+    <img class="app-logo logo-on-dark" src="assets/logo/logoW.svg" alt="" aria-hidden="true">
+    <span class="wordmark catalog-only" aria-hidden="true">Raq<em>UI</em>a</span>
+    <span class="title" id="winTitle">Untitled</span>
+    <span class="tagline catalog-only" aria-hidden="true">
+      <span class="date" id="catalogDate"></span>
+      <span class="script">Casual Design<b>1</b></span>
+      <span class="jp">デザイン／イメージ<br>総合スタジオ</span>
+    </span>
+    <button class="tb-btn" id="btnHelp" title="Help &amp; shortcuts (F1)" aria-label="Help">?</button>
+    <button class="tb-btn" id="btnFull" title="Full screen (F11)" aria-label="Full screen">
+      <svg viewBox="0 0 10 9"><path d="M0.5 0.5h8v7h-8z M0.5 1.5h8" stroke="#000" fill="none"/></svg>
+    </button>
+  </header>
+
+  <!-- ===== Toolbar ===== -->
+  <div class="toolbar" role="toolbar" aria-label="Main">
+    <button id="btnNew" title="New design (Ctrl+Alt+N)">
+      <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8.5z"/><path d="M13.5 3v4A1.5 1.5 0 0 0 15 8.5h4"/><path d="M12 11.5v6M9 14.5h6"/></svg><span class="lbl">New</span>
+    </button>
+    <button id="btnOpen" title="Open a project file (Ctrl+O)">
+      <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.4a2 2 0 0 1 1.4.6L11.7 7h6.8A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 10.5h18"/></svg><span class="lbl">Open</span>
+    </button>
+    <button id="btnSave" title="Save project file (Ctrl+S)">
+      <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5H7A2.5 2.5 0 0 0 4.5 11v8A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5v-8A2.5 2.5 0 0 0 17 8.5h-1.5"/><path d="M12 3v11M8.5 10.5L12 14l3.5-3.5"/></svg><span class="lbl">Save</span>
+    </button>
+    <span class="sep"></span>
+    <button id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo">
+      <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 13.5L4 9l4.5-4.5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+    </button>
+    <button id="btnRedo" title="Redo (Ctrl+Y)" aria-label="Redo">
+      <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 13.5L20 9l-4.5-4.5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+    </button>
+    <span class="sep"></span>
+    <button id="zoomOut" class="ib" title="Zoom out (Ctrl+−)" aria-label="Zoom out">
+      <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L20 20M8 10.5h5"/></svg>
+    </button>
+    <button id="zoomLabel" class="zoom" title="Fit to screen (Ctrl+0)">100%</button>
+    <button id="zoomIn" class="ib" title="Zoom in (Ctrl++)" aria-label="Zoom in">
+      <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L20 20M8 10.5h5M10.5 8v5"/></svg>
+    </button>
+    <span class="sep"></span>
+    <button id="btnGrid" class="ib toggle" title="Show grid (Ctrl+')" aria-label="Show grid" aria-pressed="false">
+      <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg>
+    </button>
+    <button id="btnSnap" class="ib toggle" title="Smart guides &amp; snapping (hold Alt to move freely)" aria-label="Smart guides and snapping" aria-pressed="true">
+      <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h4v7.5a3 3 0 0 0 6 0V4.5h4V12a7 7 0 0 1-14 0z"/><path d="M5 8.5h4M15 8.5h4"/></svg>
+    </button>
+    <span class="sep"></span>
+    <button id="btnSettings" class="ib" title="Settings &amp; themes (Ctrl+,)" aria-label="Settings">
+      <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.41 10.09L21.41 13.91L18.93 14.61L18.74 15.05L20 17.3L17.3 20L15.05 18.74L14.61 18.93L13.91 21.41L10.09 21.41L9.39 18.93L8.95 18.74L6.7 20L4 17.3L5.26 15.05L5.07 14.61L2.59 13.91L2.59 10.09L5.07 9.39L5.26 8.95L4 6.7L6.7 4L8.95 5.26L9.39 5.07L10.09 2.59L13.91 2.59L14.61 5.07L15.05 5.26L17.3 4L20 6.7L18.74 8.95L18.93 9.39z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+    <span class="spacer"></span>
+    <button id="btnExport" class="default export-btn" title="Export your design (Ctrl+E)">
+      <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5H7A2.5 2.5 0 0 0 4.5 11v8A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5v-8A2.5 2.5 0 0 0 17 8.5h-1.5"/><path d="M12 14V3M8.5 6.5L12 3l3.5 3.5"/></svg><span class="lbl">Export</span>
+    </button>
+  </div>
+
+  <div class="main">
+
+    <!-- ===== Tool palette ===== -->
+    <nav class="tools" aria-label="Tools">
+      <button data-mode="select" title="Select (V)" aria-label="Select">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v15l4-3.8 2.7 5.8 2.7-1.3-2.7-5.7h5.6z"/></svg>
+      </button>
+      <button data-mode="draw" title="Draw (B)" aria-label="Draw">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4.6L15.6 4.8a2.1 2.1 0 0 1 3 0l.6.6a2.1 2.1 0 0 1 0 3L9.1 18.5z"/><path d="M13.6 6.8l3.6 3.6"/></svg>
+      </button>
+      <span class="sep"></span>
+      <button data-add="text" title="Text (T)" aria-label="Text">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 19L12 5l6.5 14M8 14h8"/></svg>
+      </button>
+      <button data-add="paragraph" title="Paragraph (P) – a text box for longer text" aria-label="Paragraph">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h10"/></svg>
+      </button>
+      <button data-add="image" title="Your image (I) – or drag &amp; drop / paste" aria-label="Image">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M3.5 17l4.8-4.5 3.4 3 3.3-3.3 5.5 5.3"/></svg>
+      </button>
+      <span class="sep"></span>
+      <button data-add="rect" title="Rectangle (R)" aria-label="Rectangle">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="3"/></svg>
+      </button>
+      <button data-add="circle" title="Circle (O)" aria-label="Circle">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg>
+      </button>
+      <button data-add="triangle" title="Triangle" aria-label="Triangle">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 5a2 2 0 0 1 3.4 0l7 12a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/></svg>
+      </button>
+      <button data-add="star" title="Star" aria-label="Star">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6L14.41 9.28L20.56 9.82L15.9 13.87L17.29 19.88L12 16.7L6.71 19.88L8.1 13.87L3.44 9.82L9.59 9.28z"/></svg>
+      </button>
+      <button data-add="hexagon" title="Hexagon" aria-label="Hexagon">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2L19.62 7.6L19.62 16.4L12 20.8L4.38 16.4L4.38 7.6z"/></svg>
+      </button>
+      <button data-add="heart" title="Heart" aria-label="Heart">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5s-7.5-4.5-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.5-7.5 10-7.5 10z"/></svg>
+      </button>
+      <button data-add="arrow" title="Arrow" aria-label="Arrow">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15.5M13.5 6l6 6-6 6"/></svg>
+      </button>
+      <button data-add="bubble" title="Speech bubble" aria-label="Speech bubble">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12A2.5 2.5 0 0 1 20.5 7v7.5A2.5 2.5 0 0 1 18 17h-6.5L7 20.5V17H6a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 6 4.5z"/></svg>
+      </button>
+      <button data-add="line" title="Line (L) – drag its ends; drag the middle to bend it" aria-label="Line">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5"/></svg>
+      </button>
+      <button data-add="curve" title="Curve (C) – drag the yellow point to change the bend" aria-label="Curve">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18C7 6 17 6 20 18"/></svg>
+      </button>
+    </nav>
+
+    <!-- ===== Workspace ===== -->
+    <main id="workspace">
+      <div class="stage"><canvas id="c"></canvas></div>
+      <div class="drop-hint">Drop images here</div>
+    </main>
+
+    <!-- ===== Properties ===== -->
+    <aside class="panel" aria-label="Properties">
+      <div class="caption" id="panelTitle">Page</div>
+
+      <!-- PAGE (nothing selected) -->
+      <section id="secPage">
+        <fieldset>
+          <legend data-jp="ページサイズ">Page size</legend>
+          <button id="presetBtn" class="preset-btn" aria-haspopup="listbox" aria-expanded="false" title="Choose a size">
+            <span class="preset-ico" id="presetIco"></span>
+            <span class="preset-text"><b id="presetName">Custom size</b><small id="presetDims">1080 × 1080 px</small></span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="size-row">
+            <label class="field">Width<input type="number" id="pageW" min="16" max="8000"></label>
+            <button id="btnSwap" class="ib" title="Swap width and height (portrait / landscape)" aria-label="Swap width and height">
+              <svg viewBox="0 0 16 16" shape-rendering="geometricPrecision"><path d="M2 5.5h10M9 2.5l3 3-3 3M14 10.5H4M7 7.5l-3 3 3 3" stroke="#000" stroke-width="1.4" fill="none"/></svg>
+            </button>
+            <label class="field">Height<input type="number" id="pageH" min="16" max="8000"></label>
+          </div>
+          <button id="btnResize" class="wide">Apply size</button>
+        </fieldset>
+        <fieldset>
+          <legend data-jp="背景">Background</legend>
+          <div class="row"><span>Color</span><input type="color" id="bgColor" value="#ffffff"></div>
+          <label class="check"><input type="checkbox" id="bgTransparent"> Transparent background</label>
+        </fieldset>
+        <p class="tip">Tip: right-click anything for quick actions. Hold <kbd>Alt</kbd> while moving to turn snapping off.</p>
+      </section>
+
+      <!-- BRUSH (draw mode) -->
+      <section id="secBrush">
+        <fieldset>
+          <legend data-jp="ブラシ">Brush</legend>
+          <div class="row"><span>Color</span><input type="color" id="brushColor" value="#000000"></div>
+          <label class="field">Size <output id="brushSizeOut">10</output>
+            <input type="range" id="brushSize" min="1" max="200" value="10">
+          </label>
+        </fieldset>
+        <p class="tip">Draw on the page. Press <kbd>Esc</kbd> or <kbd>V</kbd> to go back to selecting.</p>
+      </section>
+
+      <!-- OBJECT -->
+      <section id="secObject">
+        <fieldset id="secGeometry">
+          <legend data-jp="位置とサイズ">Size &amp; position</legend>
+          <div class="geo-grid">
+            <label class="field mini"><span>X</span><input type="number" id="geoX"></label>
+            <label class="field mini"><span>Y</span><input type="number" id="geoY"></label>
+            <label class="field mini"><span>W</span><input type="number" id="geoW" min="1"></label>
+            <label class="field mini"><span>H</span><input type="number" id="geoH" min="1"></label>
+            <label class="field mini"><span>°</span><input type="number" id="geoAngle" step="1" title="Rotation"></label>
+          </div>
+          <label class="check"><input type="checkbox" id="geoLock" checked> Keep proportions</label>
+        </fieldset>
+
+        <fieldset>
+          <legend data-jp="外観">Appearance</legend>
+          <div id="fillBlock">
+            <div class="row">
+              <span>Fill</span>
+              <select id="fillType" class="compact" aria-label="Fill type">
+                <option value="solid">Solid</option>
+                <option value="linear">Gradient</option>
+                <option value="radial">Radial</option>
+                <option value="image">Image</option>
+                <option value="none">None</option>
+              </select>
+            </div>
+            <div class="row fill-colors">
+              <span class="inline">
+                <input type="color" id="fill" aria-label="Fill color">
+                <button id="btnSwapGrad" class="ib grad-only" title="Swap gradient colors" aria-label="Swap gradient colors">
+                  <svg viewBox="0 0 16 16" shape-rendering="geometricPrecision"><path d="M2 5.5h10M9 2.5l3 3-3 3M14 10.5H4M7 7.5l-3 3 3 3" stroke="#000" stroke-width="1.4" fill="none"/></svg>
+                </button>
+                <input type="color" id="fill2" class="grad-only" aria-label="Second gradient color">
+              </span>
+              <button id="btnEyedrop" class="ib" title="Pick a color from the screen" aria-label="Pick a color from the screen">
+                <svg viewBox="0 0 16 16" shape-rendering="geometricPrecision"><path d="M10.5 1.8l3.7 3.7-1.8 1.8-3.7-3.7z" fill="#000" stroke="#000"/><path d="M9.8 4.9L3 11.7 2 14l2.3-1 6.8-6.8" fill="#87ceeb" stroke="#000"/></svg>
+              </button>
+            </div>
+            <label class="field" id="rowFillAlpha" title="0% = solid color, 100% = fully see-through">Color transparency <output id="fillAlphaOut">0%</output>
+              <input type="range" id="fillAlpha" min="0" max="100" value="0">
+            </label>
+            <div class="img-only" id="fillImgBlock">
+              <button id="btnFillImg" class="wide" title="Fill this element (or the letters of a text) with a picture">Choose image…</button>
+              <label class="field">Zoom <output id="fillImgZoomOut">100%</output>
+                <input type="range" id="fillImgZoom" min="100" max="500" value="100">
+              </label>
+              <label class="field">Move left / right <output id="fillImgXOut">50</output>
+                <input type="range" id="fillImgX" min="0" max="100" value="50">
+              </label>
+              <label class="field">Move up / down <output id="fillImgYOut">50</output>
+                <input type="range" id="fillImgY" min="0" max="100" value="50">
+              </label>
+            </div>
+            <label class="field" id="rowGradAngle">Angle <output id="gradAngleOut">90°</output>
+              <input type="range" id="gradAngle" min="0" max="360" value="90">
+            </label>
+            <div class="swatches" id="swatches" aria-label="Colors in this design and recent colors"></div>
+          </div>
+          <div class="row"><span>Border</span><input type="color" id="stroke"></div>
+          <label class="field">Border width <output id="strokeWidthOut">0</output>
+            <input type="range" id="strokeWidth" min="0" max="100" value="0">
+          </label>
+          <div class="row"><span>Border style</span>
+            <select id="dashStyle" class="compact" aria-label="Border style">
+              <option value="solid">Solid</option>
+              <option value="dashed">Dashed</option>
+              <option value="dotted">Dotted</option>
+            </select>
+          </div>
+          <label class="field" id="rowRadius">Corner radius <output id="radiusOut">0</output>
+            <input type="range" id="radius" min="0" max="500" value="0">
+          </label>
+          <label class="field">Opacity <output id="opacityOut">100</output>
+            <input type="range" id="opacity" min="0" max="100" value="100">
+          </label>
+          <div class="row">
+            <span>Blend</span>
+            <select id="blend" class="compact" aria-label="Blend mode">
+              <option value="source-over">Normal</option>
+              <option value="multiply">Multiply</option>
+              <option value="screen">Screen</option>
+              <option value="overlay">Overlay</option>
+              <option value="darken">Darken</option>
+              <option value="lighten">Lighten</option>
+              <option value="color-dodge">Color dodge</option>
+              <option value="color-burn">Color burn</option>
+              <option value="hard-light">Hard light</option>
+              <option value="soft-light">Soft light</option>
+              <option value="difference">Difference</option>
+              <option value="exclusion">Exclusion</option>
+              <option value="hue">Hue</option>
+              <option value="saturation">Saturation</option>
+              <option value="color">Color</option>
+              <option value="luminosity">Luminosity</option>
+            </select>
+          </div>
+          <label class="check"><input type="checkbox" id="shadow"> Drop shadow</label>
+        </fieldset>
+
+        <fieldset id="secLine">
+          <legend data-jp="線">Line</legend>
+          <div class="row"><span>Arrows</span>
+            <select id="lineEnds" class="compact" aria-label="Arrows">
+              <option value="none">None</option>
+              <option value="end">At the end</option>
+              <option value="start">At the start</option>
+              <option value="both">Both ends</option>
+            </select>
+          </div>
+          <button id="btnStraight" class="wide" title="Remove the bend">Make straight</button>
+          <p class="note">Drag the round handles to move the ends, and the yellow one to bend the line. Color and thickness are in "Border".</p>
+        </fieldset>
+
+        <fieldset id="secCutout">
+          <legend data-jp="背景と合成">Blend with back</legend>
+          <label class="switch-row" title="Turn on: the letters show what is behind the layer under them. Turn off: back to normal.">
+            <input type="checkbox" id="blendBack" role="switch">
+            <span class="switch" aria-hidden="true"></span>
+            <span>Blend with back</span>
+          </label>
+          <p class="note" id="cutoutNote"></p>
+        </fieldset>
+
+        <fieldset id="secText">
+          <legend data-jp="テキスト">Text</legend>
+          <p class="note" id="textScope"></p>
+          <div class="row"><span>Text style</span>
+            <select id="textStyle" class="compact" aria-label="Text style">
+              <option value="">Choose…</option>
+              <option value="title">Title</option>
+              <option value="subtitle">Subtitle</option>
+              <option value="heading">Heading</option>
+              <option value="body">Body (paragraph)</option>
+              <option value="caption">Caption</option>
+            </select>
+          </div>
+          <label class="field">Font
+            <select id="fontFamily"></select>
+          </label>
+          <button id="btnFont" class="wide" title="Load a .ttf / .otf / .woff font file from your computer">Load my own font…</button>
+          <div class="btnrow">
+            <button id="btnHollowText" title="Make the letters see-through and keep only their outline">Outline only</button>
+            <button id="btnImageText" title="Show a picture inside the letters">Image in letters…</button>
+          </div>
+          <div class="row two">
+            <label class="field">Size<input type="number" id="fontSize" min="4" max="2000"></label>
+            <label class="field">Line height<input type="number" id="lineHeight" min="0.5" max="4" step="0.05"></label>
+          </div>
+          <label class="field">Letter spacing <output id="charSpacingOut">0</output>
+            <input type="range" id="charSpacing" min="-200" max="1000" value="0">
+          </label>
+          <div class="btnrow">
+            <button id="bold" class="toggle ib" title="Bold (Ctrl+B)"><b>B</b></button>
+            <button id="italic" class="toggle ib" title="Italic (Ctrl+I)"><i class="keep-font" style="font-family:'Times New Roman',serif;font-size:13px">I</i></button>
+            <button id="underline" class="toggle ib" title="Underline (Ctrl+U)"><u>U</u></button>
+            <button id="strike" class="toggle ib" title="Strikethrough"><s>S</s></button>
+            <button id="btnCase" class="ib" title="Change case: UPPER → lower → Title">Aa</button>
+            <button id="btnBullets" class="ib" title="Bullet list (on the selected paragraphs, or all)">
+              <svg viewBox="0 0 16 16"><circle cx="3" cy="4" r="1.3" fill="#000"/><circle cx="3" cy="8" r="1.3" fill="#000"/><circle cx="3" cy="12" r="1.3" fill="#000"/><path d="M6 4h8M6 8h8M6 12h8" stroke="#000"/></svg></button>
+          </div>
+          <div class="btnrow">
+            <button data-align="left" class="toggle ib" title="Align left">
+              <svg viewBox="0 0 16 16"><path d="M2 3.5h12M2 6.5h8M2 9.5h12M2 12.5h8" stroke="#000"/></svg></button>
+            <button data-align="center" class="toggle ib" title="Align center">
+              <svg viewBox="0 0 16 16"><path d="M2 3.5h12M4 6.5h8M2 9.5h12M4 12.5h8" stroke="#000"/></svg></button>
+            <button data-align="right" class="toggle ib" title="Align right">
+              <svg viewBox="0 0 16 16"><path d="M2 3.5h12M6 6.5h8M2 9.5h12M6 12.5h8" stroke="#000"/></svg></button>
+            <button data-align="justify-left" class="toggle ib" title="Justify (both edges straight; the last line of each paragraph stays on the left)">
+              <svg viewBox="0 0 16 16"><path d="M2 3.5h12M2 6.5h12M2 9.5h12M2 12.5h8" stroke="#000"/></svg></button>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="highlight"> Highlight</label>
+            <input type="color" id="highlightColor" value="#fff176" aria-label="Highlight color">
+          </div>
+        </fieldset>
+
+        <fieldset id="secImage">
+          <legend data-jp="フィルター">Image</legend>
+          <div class="btnrow">
+            <button id="btnImgFit" title="Make the image fit inside the page">Fit page</button>
+            <button id="btnImgCover" title="Fill the whole page and send it to the back">Set as background</button>
+          </div>
+          <label class="field">Brightness <output id="fBrightnessOut">0</output>
+            <input type="range" id="fBrightness" min="-100" max="100" value="0"></label>
+          <label class="field">Contrast <output id="fContrastOut">0</output>
+            <input type="range" id="fContrast" min="-100" max="100" value="0"></label>
+          <label class="field">Saturation <output id="fSaturationOut">0</output>
+            <input type="range" id="fSaturation" min="-100" max="100" value="0"></label>
+          <label class="field">Blur <output id="fBlurOut">0</output>
+            <input type="range" id="fBlur" min="0" max="100" value="0"></label>
+          <div class="row wrap">
+            <label class="check"><input type="checkbox" id="fGrayscale"> Black &amp; white</label>
+            <label class="check"><input type="checkbox" id="fSepia"> Sepia</label>
+            <label class="check"><input type="checkbox" id="fInvert"> Invert</label>
+          </div>
+          <button id="btnResetFilters" class="wide">Reset filters</button>
+        </fieldset>
+
+        <fieldset>
+          <legend data-jp="配置">Position on page</legend>
+          <div class="btnrow">
+            <button data-alignpage="left" class="ib" title="Align left">
+              <svg viewBox="0 0 16 16"><path d="M1.5 1v14" stroke="#000"/><rect x="3.5" y="3.5" width="9" height="3" fill="#000080" stroke="#000"/><rect x="3.5" y="9.5" width="5" height="3" fill="#000080" stroke="#000"/></svg></button>
+            <button data-alignpage="centerH" class="ib" title="Center horizontally">
+              <svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="3" fill="#000080" stroke="#000"/><rect x="4.5" y="9.5" width="7" height="3" fill="#000080" stroke="#000"/><path d="M8 1v2M8 7v2M8 13v2" stroke="#000"/></svg></button>
+            <button data-alignpage="right" class="ib" title="Align right">
+              <svg viewBox="0 0 16 16"><path d="M14.5 1v14" stroke="#000"/><rect x="3.5" y="3.5" width="9" height="3" fill="#000080" stroke="#000"/><rect x="7.5" y="9.5" width="5" height="3" fill="#000080" stroke="#000"/></svg></button>
+            <button data-alignpage="top" class="ib" title="Align top">
+              <svg viewBox="0 0 16 16"><path d="M1 1.5h14" stroke="#000"/><rect x="3.5" y="3.5" width="3" height="9" fill="#000080" stroke="#000"/><rect x="9.5" y="3.5" width="3" height="5" fill="#000080" stroke="#000"/></svg></button>
+            <button data-alignpage="centerV" class="ib" title="Center vertically">
+              <svg viewBox="0 0 16 16"><rect x="3.5" y="2.5" width="3" height="11" fill="#000080" stroke="#000"/><rect x="9.5" y="4.5" width="3" height="7" fill="#000080" stroke="#000"/><path d="M1 8h2M7 8h2M13 8h2" stroke="#000"/></svg></button>
+            <button data-alignpage="bottom" class="ib" title="Align bottom">
+              <svg viewBox="0 0 16 16"><path d="M1 14.5h14" stroke="#000"/><rect x="3.5" y="3.5" width="3" height="9" fill="#000080" stroke="#000"/><rect x="9.5" y="7.5" width="3" height="5" fill="#000080" stroke="#000"/></svg></button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend data-jp="重ね順">Arrange</legend>
+          <div class="btnrow big" style="--cols: 4">
+            <button data-arrange="bringToFront" title="Bring to front (Ctrl+Shift+])">
+              <svg viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="7" height="7" fill="#fff" stroke="#000"/><rect x="7.5" y="7.5" width="7" height="7" fill="#fff" stroke="#000"/><rect x="4.5" y="4.5" width="7" height="7" fill="#000080" stroke="#000"/></svg>
+              <span>To front</span></button>
+            <button data-arrange="bringForward" title="Bring forward (Ctrl+])">
+              <svg viewBox="0 0 16 16"><rect x="1.5" y="5.5" width="9" height="9" fill="#fff" stroke="#000"/><rect x="5.5" y="1.5" width="9" height="9" fill="#000080" stroke="#000"/></svg>
+              <span>Forward</span></button>
+            <button data-arrange="sendBackwards" title="Send backward (Ctrl+[)">
+              <svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="9" height="9" fill="#000080" stroke="#000"/><rect x="1.5" y="5.5" width="9" height="9" fill="#fff" stroke="#000"/></svg>
+              <span>Backward</span></button>
+            <button data-arrange="sendToBack" title="Send to back (Ctrl+Shift+[)">
+              <svg viewBox="0 0 16 16"><rect x="4.5" y="4.5" width="7" height="7" fill="#000080" stroke="#000"/><rect x="1.5" y="1.5" width="7" height="7" fill="#fff" stroke="#000"/><rect x="7.5" y="7.5" width="7" height="7" fill="#fff" stroke="#000"/></svg>
+              <span>To back</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend data-jp="編集">Edit</legend>
+          <div class="btnrow big">
+            <button id="btnDuplicate" title="Duplicate (Ctrl+D)">
+              <svg viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="9" height="9" fill="#fff" stroke="#000"/><rect x="5.5" y="5.5" width="9" height="9" fill="#fff" stroke="#000"/><path d="M10 7.5v5M7.5 10h5" stroke="#000080" stroke-width="1.5"/></svg>
+              <span>Duplicate</span></button>
+            <button id="btnFlipH" title="Flip horizontally (Shift+H)">
+              <svg viewBox="0 0 16 16"><path d="M6.5 3.5v9h-5z" fill="#000080" stroke="#000"/><path d="M9.5 3.5v9h5z" fill="#fff" stroke="#000"/><path d="M8 1v1M8 4v1M8 7v1M8 10v1M8 13v1" stroke="#000"/></svg>
+              <span>Flip H</span></button>
+            <button id="btnFlipV" title="Flip vertically (Shift+V)">
+              <svg viewBox="0 0 16 16"><path d="M3.5 6.5h9v-5z" fill="#000080" stroke="#000"/><path d="M3.5 9.5h9v5z" fill="#fff" stroke="#000"/><path d="M1 8h1M4 8h1M7 8h1M10 8h1M13 8h1" stroke="#000"/></svg>
+              <span>Flip V</span></button>
+          </div>
+          <div class="btnrow big">
+            <button id="btnGroup" title="Group (Ctrl+G)">
+              <svg viewBox="0 0 16 16"><rect x="0.5" y="0.5" width="15" height="15" fill="none" stroke="#000" stroke-dasharray="2 1"/><rect x="2.5" y="2.5" width="6" height="6" fill="#000080" stroke="#000"/><circle cx="10.5" cy="10.5" r="3" fill="#cc0000" stroke="#000" shape-rendering="geometricPrecision"/></svg>
+              <span>Group</span></button>
+            <button id="btnUngroup" title="Ungroup (Ctrl+Shift+G)">
+              <svg viewBox="0 0 16 16"><rect x="0.5" y="0.5" width="8" height="8" fill="none" stroke="#000" stroke-dasharray="2 1"/><rect x="2.5" y="2.5" width="4" height="4" fill="#000080" stroke="#000"/><rect x="7.5" y="7.5" width="8" height="8" fill="none" stroke="#000" stroke-dasharray="2 1"/><circle cx="11.5" cy="11.5" r="2.2" fill="#cc0000" stroke="#000" shape-rendering="geometricPrecision"/></svg>
+              <span>Ungroup</span></button>
+            <button id="btnLock" title="Lock (Ctrl+Shift+L) – unlock it in Layers">
+              <svg viewBox="0 0 16 16"><path d="M5.5 7.5v-2a2.5 2.5 0 015 0v2" stroke="#000" fill="none" shape-rendering="geometricPrecision"/><rect x="3.5" y="7.5" width="9" height="7" fill="#ffd700" stroke="#000"/></svg>
+              <span>Lock</span></button>
+            <button id="btnDelete" title="Delete (Del)">
+              <svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#cc0000" stroke-width="2.5" shape-rendering="geometricPrecision"/></svg>
+              <span>Delete</span></button>
+          </div>
+        </fieldset>
+      </section>
+
+      <fieldset class="layers-box">
+        <legend data-jp="レイヤー">Layers</legend>
+        <ul id="layers"></ul>
+      </fieldset>
+    </aside>
+  </div>
+
+  <!-- ===== Status bar ===== -->
+  <footer class="statusbar">
+    <span class="pane grow" id="status">Ready</span>
+    <span class="pane" id="paneSize"></span>
+    <span class="pane">F1 · Help</span>
+    <span class="pane badge catalog-only" aria-hidden="true"><span class="dots"></span>It's a RaqUIa</span>
+  </footer>
+</div>
+
+<!-- ===== Floating UI (menus & notifications) ===== -->
+<div id="presetMenu" class="ui-pop" hidden role="dialog" aria-label="Page size presets">
+  <input type="text" id="presetSearch" placeholder="Search sizes… (Instagram, A4, 1920…)" aria-label="Search sizes" autocomplete="off">
+  <div id="presetList" role="listbox"></div>
+</div>
+<div id="ctxMenu" class="ui-pop ui-menu" hidden role="menu"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- ===== Launcher: welcome message, then "what do you want to create?" ===== -->
+<div id="launcher" class="launcher" data-step="welcome">
+  <section class="launch-step welcome" aria-labelledby="welcomeTitle">
+    <img class="launch-logo logo-on-light" src="assets/logo/logoB.svg" alt="RaqUIa">
+    <img class="launch-logo logo-on-dark" src="assets/logo/logoW.svg" alt="RaqUIa">
+    <h1 id="welcomeTitle">Welcome</h1>
+    <!-- Edit your welcome message here -->
+    <p class="welcome-text">Welcome to RaqUIa! a new editing experience. This is just the begining of something bigger just be patient, this is a creation tool for  making something that is only yours free.</p>
+    <button class="launch-primary" id="welcomeOk">Accept</button>
+  </section>
+
+  <section class="launch-step create" aria-labelledby="createTitle">
+    <header class="create-head">
+      <div>
+        <h1 id="createTitle">What do you want to create?</h1>
+        <p class="create-sub">Pick a size to start. You can change it later in the Page panel.</p>
+      </div>
+      <button class="launch-close" id="launcherClose" title="Back to my design (Esc)" aria-label="Close">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="create-quick">
+      <button class="quick-card" id="launchContinue" hidden>
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M12 8v4l3 2"/></svg>
+        <span><b>Continue last design</b><small id="launchContinueInfo">Pick up where you left off</small></span>
+      </button>
+      <button class="quick-card" id="launchOpen">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.4a2 2 0 0 1 1.4.6L11.7 7h6.8A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 10.5h18"/></svg>
+        <span><b>Open a project</b><small>A .raquia.json file</small></span>
+      </button>
+      <form class="quick-card custom" id="launchCustom">
+        <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke-dasharray="3 2.4"/><path d="M9 15l6-6M11.5 9H15v3.5"/></svg>
+        <span><b>Custom size</b>
+          <span class="custom-row">
+            <input type="number" id="launchW" min="16" max="8000" value="1080" aria-label="Width">
+            <span>×</span>
+            <input type="number" id="launchH" min="16" max="8000" value="1080" aria-label="Height">
+            <button type="submit" class="launch-go" aria-label="Create custom size">
+              <svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </span>
+        </span>
+      </form>
+    </div>
+    <div class="create-groups" id="createGroups"></div>
+  </section>
+</div>
+
+<!-- ===== Help dialog ===== -->
+<div class="backdrop" id="helpDialog" hidden>
+  <div class="frame dialog" role="dialog" aria-labelledby="helpTitle">
+    <div class="titlebar">
+      <span class="title" id="helpTitle">RaqUIa Help</span>
+      <button class="tb-btn" data-close title="Close" aria-label="Close">
+        <svg viewBox="0 0 8 7"><path d="M0 0h2l2 2 2-2h2L5 3.5 8 7H6L4 5 2 7H0l3-3.5z" fill="#000" stroke="none"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="about">
+        <svg viewBox="0 0 16 16" width="32" height="32"><rect x="1.5" y="1.5" width="13" height="13" fill="#000080" stroke="#000"/><path d="M3 13l4-9 2 5 2-3 2.5 7z" fill="#ffd700" stroke="none"/></svg>
+        <div><b>RaqUIa</b> version 2.0<br>A free, offline design editor.<br>Everything you make is yours.</div>
+      </div>
+      <div class="sunken-box">
+        <table>
+          <tr><td>V / B</td><td>Select / Draw</td></tr>
+          <tr><td>T, P, R, O, L, C, I</td><td>Text, Paragraph, Rectangle, Circle, Line, Curve, Image</td></tr>
+          <tr><td>Double-click a text, select letters</td><td>Style only those letters (Ctrl+B / I / U work too)</td></tr>
+          <tr><td>Right-click</td><td>Quick actions menu</td></tr>
+          <tr><td>Del</td><td>Delete</td></tr>
+          <tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / Redo</td></tr>
+          <tr><td>Ctrl+X / C / V</td><td>Cut / Copy / Paste (also images from other apps)</td></tr>
+          <tr><td>Ctrl+D</td><td>Duplicate</td></tr>
+          <tr><td>Ctrl+A</td><td>Select all</td></tr>
+          <tr><td>Ctrl+G / Ctrl+Shift+G</td><td>Group / Ungroup</td></tr>
+          <tr><td>Ctrl+] / Ctrl+[</td><td>Forward / Backward (add Shift: to front / to back)</td></tr>
+          <tr><td>Ctrl+Shift+L</td><td>Lock</td></tr>
+          <tr><td>Shift+H / Shift+V</td><td>Flip horizontally / vertically</td></tr>
+          <tr><td>Arrows / Shift+Arrows</td><td>Move (step size is in Settings)</td></tr>
+          <tr><td>Alt while moving</td><td>Move freely, without snapping</td></tr>
+          <tr><td>Ctrl+'</td><td>Show / hide grid</td></tr>
+          <tr><td>Ctrl+S / Ctrl+O</td><td>Save / Open project</td></tr>
+          <tr><td>Ctrl+E</td><td>Export as PNG, JPG, WebP or SVG</td></tr>
+          <tr><td>Ctrl+,</td><td>Settings &amp; themes</td></tr>
+          <tr><td>Mouse wheel · Ctrl+ + / − · Ctrl+0</td><td>Zoom where the mouse points · Fit to screen</td></tr>
+          <tr><td>Middle button drag · Space + drag</td><td>Move around the page</td></tr>
+          <tr><td>Double-click</td><td>Edit text · rename a layer</td></tr>
+        </table>
+      </div>
+      <div class="dialog-buttons"><button class="default" data-close>OK</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Export dialog ===== -->
+<div class="backdrop" id="exportDialog" hidden>
+  <div class="frame dialog export" role="dialog" aria-labelledby="exportTitle">
+    <div class="titlebar">
+      <span class="title" id="exportTitle">Export</span>
+      <button class="tb-btn tb-close" data-cancel title="Close" aria-label="Close">
+        <svg viewBox="0 0 8 7"><path d="M0 0h2l2 2 2-2h2L5 3.5 8 7H6L4 5 2 7H0l3-3.5z" fill="#000" stroke="none"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p class="lead">What type of file do you want?</p>
+      <div class="theme-list format-list">
+        <label class="theme-card">
+          <span class="fmt">PNG</span>
+          <span class="theme-name"><input type="radio" name="exportFormat" value="png"> <b>PNG image</b></span>
+          <span class="desc">Best quality. Keeps transparency.</span>
+        </label>
+        <label class="theme-card">
+          <span class="fmt">JPG</span>
+          <span class="theme-name"><input type="radio" name="exportFormat" value="jpg"> <b>JPG image</b></span>
+          <span class="desc">Smaller file, good for photos. No transparency.</span>
+        </label>
+        <label class="theme-card">
+          <span class="fmt">WEBP</span>
+          <span class="theme-name"><input type="radio" name="exportFormat" value="webp"> <b>WebP image</b></span>
+          <span class="desc">Small and sharp, for the web. Keeps transparency.</span>
+        </label>
+        <label class="theme-card">
+          <span class="fmt">SVG</span>
+          <span class="theme-name"><input type="radio" name="exportFormat" value="svg"> <b>SVG vector</b></span>
+          <span class="desc">Scales to any size. Opens in other design apps.</span>
+        </label>
+      </div>
+      <div class="export-options">
+        <div class="opt" id="rowScale">
+          <span class="opt-label">Size</span>
+          <div class="seg" id="exportScale" role="radiogroup" aria-label="Export size">
+            <button data-scale="1" role="radio">1×</button>
+            <button data-scale="2" role="radio">2×</button>
+            <button data-scale="3" role="radio">3×</button>
+          </div>
+        </div>
+        <label class="opt field" id="rowQuality"><span class="opt-label">Quality <output id="exportQualityOut">92</output></span>
+          <input type="range" id="exportQuality" min="40" max="100" value="92">
+        </label>
+      </div>
+      <p class="note" id="exportInfo"></p>
+      <div class="dialog-buttons">
+        <button class="default" id="exportGo">Export</button>
+        <button data-cancel>Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Settings dialog ===== -->
+<div class="backdrop" id="settingsDialog" hidden>
+  <div class="frame dialog settings" role="dialog" aria-labelledby="settingsTitle">
+    <div class="titlebar">
+      <span class="title" id="settingsTitle">Settings</span>
+      <button class="tb-btn tb-close" data-cancel title="Close" aria-label="Close">
+        <svg viewBox="0 0 8 7"><path d="M0 0h2l2 2 2-2h2L5 3.5 8 7H6L4 5 2 7H0l3-3.5z" fill="#000" stroke="none"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" data-tab="tabTheme">Appearance</button>
+        <button class="tab" role="tab" data-tab="tabEditor">Editor</button>
+      </div>
+
+      <div class="tabpanel" id="tabTheme" role="tabpanel">
+        <p class="lead">Pick a theme. It changes right away, so you can try them all.</p>
+        <div class="theme-group">
+          <h4>Light</h4>
+          <div class="theme-list">
+            <label class="theme-card">
+              <span class="preview pv pv-90s"><i class="t"></i><i class="b"></i><i class="s"></i><i class="p"></i><i class="a"></i></span>
+              <span class="theme-name"><input type="radio" name="theme" value="90s"> <b>Classic</b><small>90s</small></span>
+              <span class="desc">Grey desktop, 3D buttons</span>
+            </label>
+            <label class="theme-card">
+              <span class="preview pv pv-2000s"><i class="t"></i><i class="b"></i><i class="s"></i><i class="p"></i><i class="a"></i></span>
+              <span class="theme-name"><input type="radio" name="theme" value="2000s"> <b>Glossy</b><small>00s</small></span>
+              <span class="desc">Shiny blue, rounded buttons</span>
+            </label>
+            <label class="theme-card">
+              <span class="preview pv pv-minimal"><i class="t"></i><i class="b"></i><i class="s"></i><i class="p"></i><i class="a"></i></span>
+              <span class="theme-name"><input type="radio" name="theme" value="minimal"> <b>Minimal</b><small>Now</small></span>
+              <span class="desc">Clean, flat and white</span>
+            </label>
+            <label class="theme-card">
+              <span class="preview pv pv-catalog"><i class="t"></i><i class="b"></i><i class="s"></i><i class="p"></i><i class="a"></i></span>
+              <span class="theme-name"><input type="radio" name="theme" value="catalog"> <b>Catalog '88</b><small>80s</small></span>
+              <span class="desc">Paper, script type and olive</span>
+            </label>
+          </div>
+        </div>
+        <div class="theme-group">
+          <h4>Dark</h4>
+          <div class="theme-list">
+            <label class="theme-card">
+              <span class="preview pv pv-pixel"><i class="t"></i><i class="b"></i><i class="s"></i><i class="p"></i><i class="a"></i></span>
+              <span class="theme-name"><input type="radio" name="theme" value="pixel"> <b>Pixel</b><small>8-bit</small></span>
+              <span class="desc">Chunky pixel-art editor</span>
+            </label>
+            <label class="theme-card">
+              <span class="preview pv pv-minimal-dark"><i class="t"></i><i class="b"></i><i class="s"></i><i class="p"></i><i class="a"></i></span>
+              <span class="theme-name"><input type="radio" name="theme" value="minimal-dark"> <b>Minimal Dark</b><small>Now</small></span>
+              <span class="desc">Clean and easy on the eyes</span>
+            </label>
+            <label class="theme-card">
+              <span class="preview pv pv-catalog-dark"><i class="t"></i><i class="b"></i><i class="s"></i><i class="p"></i><i class="a"></i></span>
+              <span class="theme-name"><input type="radio" name="theme" value="catalog-dark"> <b>Catalog '88 Dark</b><small>80s</small></span>
+              <span class="desc">Night paper and cream ink</span>
+            </label>
+          </div>
+        </div>
+        <div class="theme-group">
+          <h4>App font</h4>
+          <label class="field">Font for menus, panels and buttons
+            <select id="setAppFont"><option value="">Theme default</option></select>
+          </label>
+          <p class="note" id="setAppFontNote">Any font installed on this computer. It changes right away.</p>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="tabEditor" role="tabpanel" hidden>
+        <fieldset>
+          <legend data-jp="キャンバス">Canvas</legend>
+          <label class="check"><input type="checkbox" id="setSnap"> Smart guides &amp; snapping</label>
+          <label class="check"><input type="checkbox" id="setGrid"> Show grid</label>
+          <label class="field">Grid size
+            <select id="setGridSize"><option value="10">10 px</option><option value="20">20 px</option><option value="25">25 px</option><option value="50">50 px</option><option value="100">100 px</option></select>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend data-jp="保存">Saving</legend>
+          <label class="check"><input type="checkbox" id="setAutosave"> Autosave my design in this browser</label>
+          <p class="note">Turning autosave off also deletes the copy saved in the browser.</p>
+        </fieldset>
+        <fieldset>
+          <legend data-jp="キーボード">Moving with the keyboard</legend>
+          <div class="row two">
+            <label class="field">Arrow keys
+              <select id="setNudge"><option value="1">1 px</option><option value="2">2 px</option><option value="5">5 px</option><option value="10">10 px</option></select>
+            </label>
+            <label class="field">Shift + Arrow keys
+              <select id="setNudgeBig"><option value="10">10 px</option><option value="20">20 px</option><option value="50">50 px</option><option value="100">100 px</option></select>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-jp="画像">Images</legend>
+          <label class="field">Shrink big photos when adding them to
+            <select id="setMaxImage">
+              <option value="1500">1500 px (fastest)</option>
+              <option value="2500">2500 px (recommended)</option>
+              <option value="4000">4000 px (sharper, slower)</option>
+              <option value="0">Don't shrink</option>
+            </select>
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="dialog-buttons">
+        <button class="default" id="settingsOk">OK</button>
+        <button data-cancel>Cancel</button>
+        <button id="settingsApply">Apply</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="imageInput" accept="image/*" multiple hidden>
+<input type="file" id="projectInput" accept=".json,application/json" hidden>
+<input type="file" id="fillImgInput" accept="image/*" hidden>
+<input type="file" id="fontInput" accept=".ttf,.otf,.woff,.woff2" hidden>
+
+<script src="lib/fabric.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

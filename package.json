@@ -1,0 +1,45 @@
+{
+  "name": "raquia",
+  "productName": "RaqUIa",
+  "version": "1.1.0",
+  "description": "A free, offline design editor",
+  "main": "desktop/main.js",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.js",
+    "watch": "node tools/build.js --watch",
+    "prestart": "node tools/build.js",
+    "start": "electron .",
+    "icon": "electron desktop/make-icon.js",
+    "predist": "node tools/build.js",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "app.raquia.editor",
+    "productName": "RaqUIa",
+    "icon": "build/icon.png",
+    "files": [
+      "index.html",
+      "css/**",
+      "js/**",
+      "lib/**",
+      "desktop/**",
+      "assets/logo/logo.png",
+      "assets/logo/logoB.svg",
+      "assets/logo/logoW.svg",
+      "assets/startup.png",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

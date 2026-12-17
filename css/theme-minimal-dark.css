@@ -1,0 +1,43 @@
+/* Raquia – "Minimal Dark" theme.
+   The body gets both classes: theme-minimal (layout) + theme-minimal-dark (this palette). */
+
+.theme-minimal.theme-minimal-dark {
+  --m-bg: #161618;
+  --m-text: #ececec;
+  --m-muted: #8b8b90;
+  --m-faint: #5f5f65;
+  --m-disabled: #4f4f55;
+  --m-line: #2a2a2e;
+  --m-soft: #1f1f22;
+  --m-hover: #242428;
+  --m-press: #2e2e33;
+  --m-row-hover: #1c1c1f;
+  --m-selected: #2a2a2f;
+  --m-control-border: #45454b;
+  --m-border-strong: #3a3a40;
+  --m-track: #38383e;
+  --m-scroll: #36363b;
+  --m-scroll-hover: #4a4a50;
+  --m-workspace: #0e0e10;
+  --m-checker-a: #d9d9d9;
+  --m-checker-b: #ffffff;
+  --m-page-shadow: 0 0 0 1px rgba(255, 255, 255, .04), 0 12px 40px rgba(0, 0, 0, .6);
+  --m-accent: #f2f2f2;
+  --m-accent-hover: #d6d6d6;
+  --m-on-accent: #111113;
+  --m-big-btn-text: #b4b4b9;
+  --m-backdrop: rgba(0, 0, 0, .5);
+  --m-dialog-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 24px 70px rgba(0, 0, 0, .65);
+  --m-drop-bg: rgba(22, 22, 24, .8);
+  /* the icons are drawn with black outlines: flip them to light for a dark UI */
+  --m-icon-filter: grayscale(1) invert(1) brightness(.92);
+  --m-check-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='7'%3E%3Cpath d='M1 3.5l2.5 2.5L8 1' stroke='%23111113' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+
+  color-scheme: dark;
+}
+
+/* the main button is light here, so its icon stays dark */
+.theme-minimal.theme-minimal-dark button.default svg { filter: grayscale(1); }
+
+/* number-input spinners and the color picker follow the dark scheme */
+.theme-minimal.theme-minimal-dark input[type="color"] { background: var(--m-soft); }

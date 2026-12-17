@@ -1,0 +1,307 @@
+/* Raquia – "Minimal" theme: clean, flat and white. Scoped to body.theme-minimal.
+   All colors are variables, so "Minimal Dark" (theme-minimal-dark.css) only swaps the palette. */
+
+.theme-minimal {
+  --m-bg: #ffffff;
+  --m-text: #1a1a1a;
+  --m-muted: #8a8a8a;
+  --m-faint: #b0b0b0;
+  --m-disabled: #c4c4c4;
+  --m-line: #e8e8e8;
+  --m-soft: #f5f5f5;
+  --m-hover: #efefef;
+  --m-press: #e4e4e4;
+  --m-row-hover: #fafafa;
+  --m-selected: #efefef;
+  --m-control-border: #c8c8c8;
+  --m-border-strong: #d0d0d0;
+  --m-track: #dedede;
+  --m-scroll: #d6d6d6;
+  --m-scroll-hover: #bdbdbd;
+  --m-workspace: #f3f3f3;
+  --m-checker-a: #ececec;
+  --m-checker-b: #ffffff;
+  --m-page-shadow: 0 1px 3px rgba(0, 0, 0, .08), 0 10px 30px rgba(0, 0, 0, .07);
+  --m-accent: #111111;
+  --m-accent-hover: #333333;
+  --m-on-accent: #ffffff;
+  --m-big-btn-text: #555555;
+  --m-backdrop: rgba(0, 0, 0, .18);
+  --m-dialog-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 20px 60px rgba(0, 0, 0, .18);
+  --m-drop-bg: rgba(255, 255, 255, .75);
+  --m-icon-filter: grayscale(1);
+  --m-check-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='7'%3E%3Cpath d='M1 3.5l2.5 2.5L8 1' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+  --dither: var(--m-soft);
+
+  background: var(--m-bg);
+  color: var(--m-text);
+  font: 12px/1.45 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+.theme-minimal svg { shape-rendering: geometricPrecision; filter: var(--m-icon-filter); }
+.theme-minimal kbd { background: var(--m-soft); border: 1px solid var(--m-line); border-radius: 4px; box-shadow: none; padding: 0 5px; }
+
+/* ---------- Frames ---------- */
+.theme-minimal .frame { background: var(--m-bg); box-shadow: none; padding: 0; }
+.theme-minimal .titlebar {
+  height: 36px;
+  padding: 0 8px 0 14px;
+  gap: 8px;
+  background: var(--m-bg);
+  color: var(--m-text);
+  font-weight: 600;
+  border-bottom: 1px solid var(--m-line);
+}
+.theme-minimal .tb-btn {
+  width: 26px; height: 26px;
+  border-radius: 6px;
+  background: transparent; box-shadow: none;
+  color: var(--m-muted);
+  font: 600 13px/1 "Segoe UI", system-ui, sans-serif;
+}
+.theme-minimal .tb-btn:hover { background: var(--m-hover); color: var(--m-text); }
+.theme-minimal .tb-btn svg { width: 10px; height: 9px; filter: none; }
+.theme-minimal #btnFull svg path { stroke: var(--m-muted); }
+.theme-minimal .tb-btn[data-close] svg path,
+.theme-minimal .tb-close svg path { fill: var(--m-muted); }
+
+/* ---------- Buttons ---------- */
+.theme-minimal button {
+  color: var(--m-text);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+  padding: 5px 10px;
+  min-height: 28px;
+}
+.theme-minimal button:hover { background: var(--m-hover); }
+.theme-minimal button:active,
+.theme-minimal button.on,
+.theme-minimal .tools button.active { background: var(--m-press); box-shadow: none; }
+.theme-minimal button:active > *,
+.theme-minimal button.on > *,
+.theme-minimal .tools button.active > * { transform: none; }
+.theme-minimal button:disabled { color: var(--m-disabled); text-shadow: none; background: transparent; }
+.theme-minimal button:disabled svg { filter: var(--m-icon-filter) opacity(.35); }
+.theme-minimal button:focus-visible { outline: 2px solid var(--m-accent); outline-offset: 1px; }
+.theme-minimal button.default { background: var(--m-accent); color: var(--m-on-accent); }
+.theme-minimal button.default:hover { background: var(--m-accent-hover); }
+.theme-minimal button.default svg { filter: grayscale(1) invert(1); }
+
+/* buttons inside the panel and dialogs get a hairline border so they read as buttons */
+.theme-minimal .panel button,
+.theme-minimal .dialog-body button { border: 1px solid var(--m-line); background: var(--m-bg); }
+.theme-minimal .panel button:hover,
+.theme-minimal .dialog-body button:hover { background: var(--m-soft); }
+.theme-minimal .panel button.on { background: var(--m-press); border-color: var(--m-border-strong); }
+.theme-minimal .dialog-body button.default { background: var(--m-accent); border-color: var(--m-accent); color: var(--m-on-accent); }
+.theme-minimal .dialog-body button.default:hover { background: var(--m-accent-hover); }
+
+/* ---------- Form controls ---------- */
+.theme-minimal input[type="text"],
+.theme-minimal input[type="number"],
+.theme-minimal select {
+  height: 28px;
+  padding: 4px 8px;
+  color: var(--m-text);
+  background-color: var(--m-bg);
+  border: 1px solid var(--m-line);
+  border-radius: 6px;
+  box-shadow: none;
+}
+.theme-minimal input[type="text"]:focus,
+.theme-minimal input[type="number"]:focus,
+.theme-minimal select:focus { border-color: var(--m-accent); }
+.theme-minimal select {
+  padding-right: 26px;
+  background: var(--m-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a8a8a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 9px center;
+}
+.theme-minimal option { background: var(--m-bg); color: var(--m-text); }
+
+.theme-minimal input[type="checkbox"] {
+  width: 15px; height: 15px;
+  border: 1px solid var(--m-control-border); border-radius: 4px;
+  box-shadow: none; background: var(--m-bg);
+}
+.theme-minimal input[type="checkbox"]:checked {
+  border-color: var(--m-accent);
+  background: var(--m-check-img) no-repeat center, var(--m-accent);
+}
+.theme-minimal input[type="radio"] {
+  width: 15px; height: 15px;
+  border: 1px solid var(--m-control-border);
+  box-shadow: none; background: var(--m-bg);
+}
+.theme-minimal input[type="radio"]:checked {
+  border-color: var(--m-accent);
+  background: radial-gradient(circle, var(--m-on-accent) 0 2.5px, var(--m-accent) 3px);
+}
+
+.theme-minimal input[type="color"] {
+  width: 36px; height: 26px; padding: 3px;
+  border: 1px solid var(--m-line); border-radius: 6px;
+  background: var(--m-bg); box-shadow: none;
+}
+.theme-minimal input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
+.theme-minimal input[type="color"]::-moz-color-swatch { border: 0; border-radius: 4px; }
+
+.theme-minimal input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px; border-radius: 1px;
+  background: var(--m-track); box-shadow: none;
+}
+.theme-minimal input[type="range"]::-webkit-slider-thumb {
+  width: 12px; height: 12px; margin-top: -5px;
+  border-radius: 50%;
+  background: var(--m-accent);
+  box-shadow: 0 0 0 3px var(--m-bg);
+}
+.theme-minimal input[type="range"]::-moz-range-track { height: 2px; background: var(--m-track); box-shadow: none; }
+.theme-minimal input[type="range"]::-moz-range-thumb {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--m-accent); box-shadow: 0 0 0 3px var(--m-bg);
+}
+
+/* ---------- Scrollbars ---------- */
+.theme-minimal ::-webkit-scrollbar { width: 10px; height: 10px; }
+.theme-minimal ::-webkit-scrollbar-track { background: transparent; }
+.theme-minimal ::-webkit-scrollbar-thumb {
+  background: var(--m-scroll); box-shadow: none;
+  border: 2px solid transparent; border-radius: 6px; background-clip: padding-box;
+}
+.theme-minimal ::-webkit-scrollbar-thumb:hover { background-color: var(--m-scroll-hover); }
+.theme-minimal ::-webkit-scrollbar-button { display: none; }
+.theme-minimal ::-webkit-scrollbar-corner { background: transparent; }
+
+/* ---------- Toolbar & tool palette ---------- */
+.theme-minimal .toolbar {
+  margin: 0;
+  padding: 6px 10px;
+  gap: 2px;
+  border-bottom: 1px solid var(--m-line);
+  box-shadow: none;
+}
+.theme-minimal .sep { width: 1px; height: 18px; border: 0; background: var(--m-line); margin: 0 6px; }
+.theme-minimal .toolbar .zoom { color: var(--m-muted); }
+
+.theme-minimal .main { gap: 0; }
+.theme-minimal .tools {
+  align-self: stretch;
+  box-shadow: none;
+  border-right: 1px solid var(--m-line);
+  padding: 10px 8px;
+  gap: 4px;
+  grid-template-columns: repeat(2, 30px);
+  grid-auto-rows: 30px;
+}
+.theme-minimal .tools button { width: 30px; height: 30px; }
+.theme-minimal .tools .sep { height: 1px; width: auto; background: var(--m-line); margin: 4px 0; }
+
+/* ---------- Workspace ---------- */
+.theme-minimal #workspace { border: 0; outline: 0; background: var(--m-workspace); }
+.theme-minimal .stage { padding: 48px; }
+.theme-minimal .stage .canvas-container {
+  outline: 0;
+  box-shadow: var(--m-page-shadow);
+  background-color: var(--m-checker-b);
+  background-image: conic-gradient(var(--m-checker-a) 25%, var(--m-checker-b) 0 50%, var(--m-checker-a) 0 75%, var(--m-checker-b) 0);
+}
+.theme-minimal .drop-hint {
+  border: 1.5px dashed var(--m-accent); border-radius: 12px;
+  background: var(--m-drop-bg); color: var(--m-text);
+  font-weight: 600;
+}
+
+/* ---------- Panel ---------- */
+.theme-minimal .panel {
+  width: 300px;
+  padding: 14px 16px 16px;
+  border-left: 1px solid var(--m-line);
+}
+.theme-minimal .caption {
+  background: none;
+  color: var(--m-text);
+  font-size: 14px; font-weight: 600;
+  padding: 0 0 6px;
+  margin: 0;
+}
+.theme-minimal fieldset {
+  border: 0;
+  border-top: 1px solid var(--m-line);
+  border-radius: 0;
+  box-shadow: none;
+  margin: 14px 0 0;
+  padding: 10px 0 2px;
+}
+.theme-minimal legend {
+  padding: 0 8px 0 0;
+  color: var(--m-muted);
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .08em;
+}
+.theme-minimal .field { color: var(--m-text); }
+.theme-minimal .field output { color: var(--m-muted); }
+.theme-minimal .btnrow { gap: 6px; }
+.theme-minimal .btnrow.big button { padding: 7px 2px 6px; color: var(--m-big-btn-text); }
+.theme-minimal .tip, .theme-minimal .note { color: var(--m-muted); }
+
+/* ---------- Layers ---------- */
+.theme-minimal #layers { background: transparent; box-shadow: none; padding: 0; min-height: 0; }
+.theme-minimal #layers li { padding: 3px 6px 3px 2px; border-radius: 6px; margin-bottom: 1px; }
+.theme-minimal #layers li:hover { background: var(--m-row-hover); }
+.theme-minimal #layers li.selected { background: var(--m-selected); color: var(--m-text); }
+.theme-minimal #layers li.selected .type { color: var(--m-muted); }
+.theme-minimal #layers .type { color: var(--m-faint); }
+.theme-minimal #layers li.hidden .name,
+.theme-minimal #layers li.locked .name { color: var(--m-faint); }
+.theme-minimal #layers button { border: 0; background: transparent; min-height: 0; padding: 2px; border-radius: 4px; }
+.theme-minimal #layers button:hover { background: var(--m-press); box-shadow: none; }
+.theme-minimal #layers li.empty { color: var(--m-muted); }
+
+/* ---------- Status bar ---------- */
+.theme-minimal .statusbar { margin: 0; height: 28px; border-top: 1px solid var(--m-line); gap: 0; }
+.theme-minimal .pane { box-shadow: none; color: var(--m-muted); padding: 6px 14px; }
+.theme-minimal #status { color: var(--m-text); }
+
+/* ---------- Dialogs & tabs ---------- */
+.theme-minimal .backdrop { background: var(--m-backdrop); }
+.theme-minimal .dialog {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--m-dialog-shadow);
+}
+.theme-minimal .dialog .titlebar { height: 44px; padding: 0 10px 0 18px; font-size: 13px; }
+.theme-minimal .dialog-body { padding: 14px 18px 16px; }
+.theme-minimal .sunken-box { background: var(--m-bg); border: 1px solid var(--m-line); border-radius: 8px; box-shadow: none; padding: 6px; }
+.theme-minimal .sunken-box td:first-child { font-weight: 600; }
+.theme-minimal .dialog-buttons { margin-top: 14px; gap: 8px; }
+
+.theme-minimal .tabs { height: 32px; padding: 0; gap: 18px; border-bottom: 1px solid var(--m-line); align-items: stretch; }
+.theme-minimal .tab,
+.theme-minimal .dialog-body .tab {
+  height: auto; margin: 0; padding: 0 2px;
+  border: 0; border-radius: 0;
+  background: transparent; box-shadow: none;
+  color: var(--m-muted);
+}
+.theme-minimal .tab:hover,
+.theme-minimal .dialog-body .tab:hover { background: transparent; color: var(--m-text); }
+.theme-minimal .tab:active { box-shadow: none; }
+.theme-minimal .tab.active,
+.theme-minimal .dialog-body .tab.active {
+  height: auto; margin: 0; padding: 0 2px;
+  color: var(--m-text); font-weight: 600;
+  box-shadow: inset 0 -2px var(--m-accent);
+}
+.theme-minimal .tabpanel { background: none; box-shadow: none; padding: 14px 0 4px; }
+.theme-minimal .tabpanel fieldset:first-child { margin-top: 4px; }
+
+.theme-minimal .theme-card {
+  background: var(--m-bg);
+  border: 1px solid var(--m-line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.theme-minimal .theme-card:hover { border-color: var(--m-border-strong); }
+.theme-minimal .theme-card:has(input:checked) { outline: 0; border-color: var(--m-accent); box-shadow: 0 0 0 1px var(--m-accent); }
+.theme-minimal .preview { filter: none; }
